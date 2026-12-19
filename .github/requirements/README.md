@@ -21,8 +21,8 @@ uv pip compile <input> --python-version 3.11 --python-platform linux \
 version relationship to the project's own dependency tree.)
 
 `security-scan-tools.txt` is additionally compiled with
-`--override security-scan-tools-overrides.txt` to force a patched pyjwt past
-semgrep's pin, and is therefore installed with `--no-deps` in
+`--override security-scan-tools-overrides.txt` to force patched mcp and wcmatch
+versions past semgrep's pins, and is therefore installed with `--no-deps` in
 security-scan.yml (see the overrides file for details).
 
 Regenerate a file the same way after bumping a pinned version, and re-run it

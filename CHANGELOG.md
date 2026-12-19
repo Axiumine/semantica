@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `search()` returns catalog references with release metadata. `max_artifact_bytes` (default 512 MiB) rejects an oversized declared or streamed response, and an injected client works without the optional `ohi-sdk`
   - Opt-in extra `semantica[ingest-ohi]`; offline tests use a fake client and the live catalog check is opt-in
 
+### Changed
+
+- **Semgrep pinned to 1.190.0 in the CI security-scan tooling** (was 1.175.0)
+  - `.github/requirements/security-scan-tools.in` and the hash-locked `security-scan-tools.txt` are regenerated with `uv pip compile`. Semgrep 1.190.0 accepts `pyjwt>=2.15.0` and `opentelemetry-*~=1.45.2`, so those two overrides are removed from `security-scan-tools-overrides.txt`; the `mcp` and `wcmatch` overrides stay (semgrep still pins `mcp==1.29.0` and `wcmatch~=8.3`). `osv-scanner` reports nothing for the new lock.
+  - The same rule sets (`p/python`, `p/security-audit`, `p/secrets`) give the same 18 findings on `semantica/` with 1.175.0 and 1.190.0, and a 10-finding canary file gives the same rule ids.
+
 ## [0.8.0] - 2026-12-09
 
 ### Added
