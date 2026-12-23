@@ -14,7 +14,8 @@ permissions:
 jobs:
   analyze:
     name: Analyze Python
-    runs-on: ubuntu-latest
+    # Dependabot pull requests run on the CI runners outside the LAN (label dependabot-ci).
+    runs-on: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && 'dependabot-ci' || 'ubuntu-latest' }}
     permissions:
       contents: read
       security-events: write  # for github/codeql-action/upload-sarif below

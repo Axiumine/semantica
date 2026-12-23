@@ -29,7 +29,8 @@ jobs:
   # unconditionally (the security-scan job's if: accounts for that below).
   # Push events (to main) keep their own paths-ignore above.
   changes:
-    runs-on: ubuntu-latest
+    # Dependabot pull requests run on the CI runners outside the LAN (label dependabot-ci).
+    runs-on: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && 'dependabot-ci' || 'ubuntu-latest' }}
     if: github.event_name == 'pull_request'
     outputs:
       src: ${{ steps.filter.outputs.src }}
@@ -75,7 +76,8 @@ jobs:
         needs.changes.result != 'success' ||
         needs.changes.outputs.src == 'true'
       )
-    runs-on: ubuntu-latest
+    # Dependabot pull requests run on the CI runners outside the LAN (label dependabot-ci).
+    runs-on: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && 'dependabot-ci' || 'ubuntu-latest' }}
     permissions:
       contents: read
       security-events: write
